@@ -1,5 +1,11 @@
 # 域魔修道·XZ · PHP 版
 
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![PHP](https://img.shields.io/badge/PHP-8.2-777bb4.svg)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479a1.svg)](https://www.mysql.com/)
+
+源码仓库：<https://github.com/1522463898/yumo-xiudao-xz>
+
 一个以 **PHP 8.2** 重写的网页文字修仙游戏，数据库可选 **MySQL 8.0（生产）** 或 **SQLite（本机测试，免安装）**。功能面合并自三个上游项目：
 
 - `Daoyou-master`：NestJS + React 的完整版
@@ -265,7 +271,7 @@ daoyou-php/
 
 ## 十一、开源与许可
 
-本项目以 **GNU Affero General Public License v3.0（AGPL-3.0）** 开源，全文见根目录 [LICENSE](LICENSE)。
+本项目以 **GNU Affero General Public License v3.0（AGPL-3.0）** 开源，全文见根目录 [LICENSE](LICENSE)，源码仓库：<https://github.com/1522463898/yumo-xiudao-xz>。
 
 - 你可以自由使用、修改、分发本项目，包括商用；
 - 分发修改版时必须以同一许可证开放源代码；
