@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: daoyou-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: daoyou
+      MYSQL_USER: daoyou
+      MYSQL_PASSWORD: daoyou
+      TZ: Asia/Shanghai
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+08:00
+    ports:
+      - "3307:3306"
+    volumes:
+      - daoyou_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: daoyou-php
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: daoyou
+      DB_USER: daoyou
+      DB_PASS: daoyou
+      APP_DEBUG: "false"
+      CRON_SECRET: change-me-cron-secret
+      FEDERATION_KEY: change-me-federation-key
+      AI_API_KEY: ""
+    ports:
+      - "8080:80"
+    volumes:
+      - daoyou_storage:/var/www/html/storage
+
+volumes:
+  daoyou_mysql:
+  daoyou_storage:
